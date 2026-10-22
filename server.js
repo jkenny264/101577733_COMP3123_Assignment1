@@ -1,21 +1,31 @@
 const express = require("express");
 const userRoutes = require("./routes/user");
 const employeeRoutes = require("./routes/employee");
+const mongoose = require('mongoose')
 
-const SERVER_PORT = 3000;
+const dotenv = require("dotenv");
+dotenv.config();
 
 const app = express();
 
+const SERVER_PORT = 3000;
+const CONNECTION_URL = process.env.MONGODB_URI || "mongodb+srv://johnkenny264_db_user:BmSdUo7lVrt9QiLJ@cluster0.gqkmmtp.mongodb.net/comp3123_assignment01"
+
+
+
+
 
 app.use(express.json());
-
-
 app.use(express.urlencoded({ extended: true }));
+
+mongoose.connect(CONNECTION_URL)
+    .then(() => console.log("MongoDB connected"))
+    .catch(err => console.log(err))
 
 
 // test
 app.get("/", (req, res) => {
-  res.send("hello home");
+  res.send("<h1>COMP3123 Assignment 1</h1> \n<h2>John Kenny 101577733</h2>");
 });
 
 
