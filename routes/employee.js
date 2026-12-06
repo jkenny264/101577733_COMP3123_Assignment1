@@ -14,7 +14,7 @@ routes.get("/employees", async (req, res) => {
     console.log("URI exists:", !!process.env.MONGODB_URI);
     console.log("Database:", mongoose.connection.name);
     console.log("Collection:", EmployeeModel.collection.name);
-    console.log("Valid prefix:", CONNECTION_URL.startsWith("mongodb+srv://"));
+
 
     try {
         const employees = await EmployeeModel.find()

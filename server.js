@@ -18,6 +18,7 @@ const CONNECTION_URL = process.env.MONGODB_URI
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+console.log("Valid prefix:", CONNECTION_URL.startsWith("mongodb+srv://"));
 mongoose.connect(CONNECTION_URL)
     .then(() => console.log("MongoDB connected"))
     .catch(err => console.log(err))
