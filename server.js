@@ -9,7 +9,7 @@ dotenv.config();
 const app = express();
 
 const SERVER_PORT = 3000;
-const CONNECTION_URL = process.env.MONGODB_URI || "mongodb+srv://johnkenny264_db_user:BmSdUo7lVrt9QiLJ@cluster0.gqkmmtp.mongodb.net/comp3123_assignment01"
+const CONNECTION_URL = process.env.MONGODB_URI
 
 
 

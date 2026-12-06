@@ -9,6 +9,10 @@ const routes = express.Router();
 
 
 routes.get("/employees", async (req, res) => {
+
+    console.log(mongoose.connection.name);
+    console.log(EmployeeModel.collection.name);
+
     try {
         const employees = await EmployeeModel.find()
         res.status(200).send(employees)
