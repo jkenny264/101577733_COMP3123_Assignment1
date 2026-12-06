@@ -10,8 +10,10 @@ const routes = express.Router();
 
 routes.get("/employees", async (req, res) => {
 
-    console.log(mongoose.connection.name);
-    console.log(EmployeeModel.collection.name);
+    console.log("Connection state:", mongoose.connection.readyState);
+    console.log("URI exists:", !!process.env.MONGODB_URI);
+    console.log("Database:", mongoose.connection.name);
+    console.log("Collection:", EmployeeModel.collection.name);
 
     try {
         const employees = await EmployeeModel.find()
