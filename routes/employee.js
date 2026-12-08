@@ -8,7 +8,8 @@ const authMiddleware = require("../middleware/auth")
 const routes = express.Router();
 
 
-routes.get("/employees", async (req, res) => {
+// Get all employees
+routes.get("/employees", authMiddleware, async (req, res) => {
 
     console.log("Connection state:", mongoose.connection.readyState);
     console.log("URI exists:", !!process.env.MONGODB_URI);
@@ -24,7 +25,7 @@ routes.get("/employees", async (req, res) => {
     }
 });
 
-
+// Add employee
 routes.post("/employees", async (req, res) => {
 
     try {
@@ -37,7 +38,7 @@ routes.post("/employees", async (req, res) => {
  
 });
 
-
+// get one employee
 routes.get("/employees/:eid", async (req, res) => {
     const eid = req.params.eid;
 

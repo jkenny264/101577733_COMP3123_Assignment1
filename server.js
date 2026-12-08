@@ -2,6 +2,7 @@ const express = require("express");
 const userRoutes = require("./routes/user");
 const employeeRoutes = require("./routes/employee");
 const mongoose = require('mongoose')
+const cors = require("cors");
 
 const dotenv = require("dotenv");
 dotenv.config();
@@ -18,6 +19,8 @@ const CONNECTION_URL = process.env.MONGODB_URI
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+
+
 console.log("Valid prefix:", CONNECTION_URL.startsWith("mongodb+srv://"));
 mongoose.connect(CONNECTION_URL)
     .then(() => console.log("MongoDB connected"))
@@ -28,6 +31,10 @@ mongoose.connect(CONNECTION_URL)
 app.get("/", (req, res) => {
   res.send("<h1>COMP3123 Assignment 1</h1> \n<h2>John Kenny 101577733</h2>");
 });
+
+app.use(cors({
+    origin: "http://localhost:3001"
+}));
 
 
 app.use("/api/v1/user", userRoutes);

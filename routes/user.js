@@ -13,7 +13,7 @@ routes.post("/signup", async (req, res) => {
         const savedUser = await user.save()
         res.status(201).send(savedUser)
     } catch (err) {
-        res.status(400).send({ message: err.message || "Some error occurred while creating the employee." })
+        res.status(400).send({ message: err.message || "Some error occurred while creating the user." })
     }
      
 
