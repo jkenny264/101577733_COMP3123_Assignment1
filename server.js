@@ -35,7 +35,7 @@ app.get("/", (req, res) => {
 app.use(cors({
     origin: [
         "http://localhost:3001",
-        "https://your-frontend.vercel.app"
+        "https://101577733-comp3123-assignment2-reac-neon.vercel.app"
     ]
 }));
 
